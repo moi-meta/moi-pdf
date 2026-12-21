@@ -1,0 +1,35 @@
+(import
+  moi
+  (open moi/test)
+  moi-pdf:pdf
+  moi-pdf/bundled:fonts)
+
+(def font (fonts/load-font))
+(def delivered 0)
+(def output (make-custom-binary-output-port "discard"
+  (fn [bytes index count]
+    (set! delivered (+ delivered count))
+    count) #f #f #f))
+(def retained 0)
+(def peak 0)
+(def records 0)
+(defn receive []
+  (when (= 0 (mod records 500))
+    (collect (collect-maximum-generation))
+    (if (= records 500)
+        (set! retained (current-memory-bytes))
+        (when (> records 500) (set! peak (max peak (- (current-memory-bytes) retained))))))
+  (and (< records 5000)
+    (begin
+      (set! records (+ records 1))
+      (list (number->string records) "ولتاژ ورودی" "12.5 V"))))
+(expect (pdf/write-report output font "گزارش اندازه‌گیری" '("Row" "نوع" "Value") receive) => 200)
+(close-port output)
+(expect (> delivered 1000000))
+(expect (< peak (* 8 1024 1024)))
+(moi/log-line (format "moi-pdf report bytes ~a, post-GC growth ~a" delivered peak))
+(moi/log-line "PASS package probe")
+(defevent update [model event]
+  (on :tap [x y] => (+ model 1))
+  (else => model))
+(moi/run 0 update (fn [model] (moi/clear #x202629)))

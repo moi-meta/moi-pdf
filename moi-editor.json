@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "libraries": {
+    "moi-pdf": {
+      "make-font": {
+        "summary": "Combine the trusted, unmodified Vazirmatn 33.003 TTF and matching metrics bytevectors. Use moi-pdf/bundled in an application.",
+        "returns": "Font reusable across reports. Keep both inputs immutable.",
+        "example": "(@ font-bytes metrics)",
+        "signatures": [
+          [
+            "ttf",
+            "metrics"
+          ]
+        ]
+      },
+      "text-width": {
+        "summary": "Measure up to 256 supported characters after contextual shaping. Use integer point sizes from 1 through 200.",
+        "returns": "Exact advance in PDF points. Unsupported characters raise.",
+        "example": "(@ font \"ولتاژ\" 11)",
+        "signatures": [
+          [
+            "font",
+            "text",
+            "points"
+          ]
+        ]
+      },
+      "write-report": {
+        "summary": "Stream A4 PDF to a fresh binary port. Supply one to six heading strings. The callback returns matching string rows, page-break or EOF. Cancel between rows. Limit 512 pages. Discard partial output on error.",
+        "returns": "Completed page count. The caller closes the port.",
+        "example": "(@ port font \"Invoice\" '(\"Item\" \"Amount\") next-row)",
+        "signatures": [
+          [
+            "output",
+            "font",
+            "title",
+            "headings",
+            "next-row"
+          ],
+          [
+            "output",
+            "font",
+            "title",
+            "headings",
+            "next-row",
+            "cancelled?"
+          ]
+        ]
+      }
+    },
+    "moi-pdf/bundled": {
+      "load-font": {
+        "summary": "Load the embedded OFL font and Persian shaping data from moi assets once. Reuse across exports.",
+        "returns": "A font for write-report and text-width.",
+        "example": "(@)",
+        "signatures": [
+          []
+        ]
+      }
+    }
+  }
+}

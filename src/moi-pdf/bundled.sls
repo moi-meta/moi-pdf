@@ -1,0 +1,6 @@
+(library (moi-pdf bundled)
+  (export load-font)
+  (import (chezscheme) (only (moi-pdf) make-font) (only (moi canvas) asset-bytes))
+  (define (load-font)
+    (make-font (asset-bytes "packages/moi-pdf/vazirmatn.ttf")
+               (asset-bytes "packages/moi-pdf/metrics.bin"))))
