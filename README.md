@@ -1,6 +1,8 @@
 # moi-pdf
 
-Write printable A4 reports and invoices from [moi](https://github.com/moi-meta/moi) without a browser or printing service. Install with `moi add moi-pdf@0.1.0` on SDK 0.84.0 or later in the 0.x series.
+Use [moi-pdf 0.2.0](https://github.com/moi-meta/moi-pdf/tree/v0.2.0) with [moi 0.85](https://github.com/moi-meta/moi/blob/v0.85.0/docs/sdk-upgrades.md). The catalog also admits 1.0.0-rc.1, 1.0.0-rc.2 and stable 1.0.x. For an older SDK, keep [0.1.0](https://github.com/moi-meta/moi-pdf/tree/v0.1.0) and its original pins.
+
+Write printable A4 reports and invoices from [moi](https://github.com/moi-meta/moi) without a browser or printing service. Install with `moi add moi-pdf@0.2.0` on SDK 0.85.0 to 1.0.x.
 
 ```scheme
 (import
