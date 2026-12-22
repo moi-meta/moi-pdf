@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "libraries": {
     "moi-pdf": {
       "make-font": {
@@ -11,7 +11,18 @@
             "ttf",
             "metrics"
           ]
-        ]
+        ],
+        "parameters": {
+          "ttf": {
+            "type": "bytevector",
+            "description": "Unmodified bundled Vazirmatn font."
+          },
+          "metrics": {
+            "type": "bytevector",
+            "description": "Matching glyph metrics."
+          }
+        },
+        "since": "0.1.0"
       },
       "text-width": {
         "summary": "Measure up to 256 supported characters after contextual shaping. Use integer point sizes from 1 through 200.",
@@ -23,7 +34,22 @@
             "text",
             "points"
           ]
-        ]
+        ],
+        "parameters": {
+          "font": {
+            "type": "font",
+            "description": "Font returned by make-font or load-font."
+          },
+          "text": {
+            "type": "string",
+            "description": "Source text."
+          },
+          "points": {
+            "type": "integer",
+            "description": "Point size between 1 and 200."
+          }
+        },
+        "since": "0.1.0"
       },
       "write-report": {
         "summary": "Stream A4 PDF to a fresh binary port. Supply one to six heading strings. The callback returns matching string rows, page-break or EOF. Cancel between rows. Limit 512 pages. Discard partial output on error.",
@@ -45,7 +71,39 @@
             "next-row",
             "cancelled?"
           ]
-        ]
+        ],
+        "parameters": {
+          "output": {
+            "type": "port",
+            "description": "Destination owned by the caller."
+          },
+          "font": {
+            "type": "font",
+            "description": "Font returned by make-font or load-font."
+          },
+          "title": {
+            "type": "string",
+            "description": "Heading printed above the report."
+          },
+          "headings": {
+            "type": "list",
+            "description": "One to six column titles."
+          },
+          "next-row": {
+            "type": "procedure",
+            "description": "Return a row, page-break or EOF on each call."
+          },
+          "cancelled?": {
+            "type": "procedure",
+            "description": "Return true to stop between processing steps.",
+            "default": "never cancel"
+          }
+        },
+        "related": [
+          "text-width"
+        ],
+        "lifecycle": "Use a worker for large reports. Close the output port after writing.",
+        "since": "0.1.0"
       }
     },
     "moi-pdf/bundled": {
@@ -55,7 +113,8 @@
         "example": "(@)",
         "signatures": [
           []
-        ]
+        ],
+        "since": "0.1.0"
       }
     }
   }
