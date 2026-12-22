@@ -2,9 +2,9 @@
 
 Generate paginated PDF reports and invoices from moi with an embedded font and selectable English and Persian text.
 
-**0.3.0** for moi 1.1 · [API reference](https://moi-meta.github.io/moi/v1.1.0/#moi-pdf@0.3.0) · [Registry](https://moi-meta.github.io/moi-registry/?package=moi-pdf@0.3.0) · [For moi 1.0.x](https://github.com/moi-meta/moi-pdf/tree/v0.2.0)
+**0.4.0** for moi 2.0.0-beta.1 · [API reference](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-pdf@0.4.0) · [Registry](https://moi-meta.github.io/moi-registry/?package=moi-pdf@0.4.0) · [For moi 1.1](https://github.com/moi-meta/moi-pdf/tree/v0.3.0)
 
-Write printable A4 reports and invoices from [moi](https://github.com/moi-meta/moi) without a browser or printing service. Install with `moi add moi-pdf@0.3.0` on SDK 1.1.x.
+Write printable A4 reports and invoices from [moi](https://github.com/moi-meta/moi) without a browser or printing service. Install with `moi add moi-pdf@0.4.0` on SDK 2.0.0-beta.1.
 
 ```scheme
 (import
@@ -66,9 +66,9 @@ Select a call for its parameters, return value, examples and source. For local h
 
 | Call | Purpose |
 | --- | --- |
-| [`(pdf/make-font ttf metrics)`](https://moi-meta.github.io/moi/v1.1.0/#moi-pdf@0.3.0/make-font) | Combine the trusted, unmodified Vazirmatn 33.003 TTF and matching metrics bytevectors. Use moi-pdf/bundled in an application. |
-| [`(pdf/text-width font text points)`](https://moi-meta.github.io/moi/v1.1.0/#moi-pdf@0.3.0/text-width) | Measure up to 256 supported characters after contextual shaping. Use integer point sizes from 1 through 200. |
-| [`(pdf/write-report output font title headings next-row)`<br>`(pdf/write-report output font title headings next-row cancelled?)`](https://moi-meta.github.io/moi/v1.1.0/#moi-pdf@0.3.0/write-report) | Stream A4 PDF to a fresh binary port. Supply one to six heading strings. The callback returns matching string rows, page-break or EOF. Cancel between rows. Limit 512 pages. Discard partial output on error. |
+| [`(pdf/make-font ttf metrics)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-pdf@0.4.0/make-font) | Combine the trusted, unmodified Vazirmatn 33.003 TTF and matching metrics bytevectors. Use moi-pdf/bundled in an application. |
+| [`(pdf/text-width font text points)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-pdf@0.4.0/text-width) | Measure up to 256 supported characters after contextual shaping. Use integer point sizes from 1 through 200. |
+| [`(pdf/write-report output font title headings next-row)`<br>`(pdf/write-report output font title headings next-row cancelled?)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-pdf@0.4.0/write-report) | Stream A4 PDF to a fresh binary port. Supply one to six heading strings. The callback returns matching string rows, page-break or EOF. Cancel between rows. Limit 512 pages. Discard partial output on error. |
 
 ### `moi-pdf/bundled`
 
@@ -76,4 +76,4 @@ Select a call for its parameters, return value, examples and source. For local h
 
 | Call | Purpose |
 | --- | --- |
-| [`(bundled/load-font)`](https://moi-meta.github.io/moi/v1.1.0/#moi-pdf@0.3.0/bundled/load-font) | Load the embedded OFL font and Persian shaping data from moi assets once. Reuse across exports. |
+| [`(bundled/load-font)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-pdf@0.4.0/bundled/load-font) | Load the embedded OFL font and Persian shaping data from moi assets once. Reuse across exports. |
